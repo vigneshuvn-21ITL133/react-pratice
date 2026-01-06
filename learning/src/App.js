@@ -1,23 +1,25 @@
-import logo from './logo.svg';
+
 import './App.css';
 
 function App() {
+ 
+  const details = [
+    {id:1,role:"admin",name:"john"},
+    {id:2,role:"user",name:"ben"},
+    {id:3,role:"admin",name:"alena"}
+  ]
+  
+  function UIadmin(){
+    details.filter((value)=>{
+      return value.role ==="admin" ? value.name : "not present"
+    })
+  }
+
+
+
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <UIadmin/>
     </div>
   );
 }
